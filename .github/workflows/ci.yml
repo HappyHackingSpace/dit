@@ -14,14 +14,14 @@ permissions:
 jobs:
   typos:
     name: Typos
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
     steps:
       - uses: actions/checkout@v7
       - uses: crate-ci/typos@v1.51.1
 
   lint:
     name: Lint
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -31,7 +31,7 @@ jobs:
 
   test:
     name: Test
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -43,7 +43,7 @@ jobs:
 
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -53,7 +53,7 @@ jobs:
 
   govulncheck:
     name: Govulncheck
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -69,7 +69,7 @@ jobs:
     if: >-
       (github.ref == 'refs/heads/main' && github.event_name == 'push') ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
     permissions:
       contents: write
     steps:
