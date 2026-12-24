@@ -196,6 +196,21 @@ func TestDetectCaptchaInHTMLVariousProviders(t *testing.T) {
 			expected: captcha.CaptchaTypeTurnstile,
 		},
 		{
+			name:     "data_sitekey_only",
+			html:     `<div class="captcha" data-sitekey="6Lc_abc"></div>`,
+			expected: captcha.CaptchaTypeOther,
+		},
+		{
+			name:     "hcaptcha_with_data_sitekey_no_script",
+			html:     `<div class="h-captcha" data-sitekey="k"></div>`,
+			expected: captcha.CaptchaTypeHCaptcha,
+		},
+		{
+			name:     "turnstile_with_data_sitekey_no_script",
+			html:     `<div class="cf-turnstile" data-sitekey="k"></div>`,
+			expected: captcha.CaptchaTypeTurnstile,
+		},
+		{
 			name:     "no_captcha",
 			html:     `<html><head><title>Hi</title></head><body><p>Hello</p></body></html>`,
 			expected: captcha.CaptchaTypeNone,
