@@ -209,9 +209,6 @@ var htmlIntegrationPatterns = []captchaPatternEntry{
 		regexp.MustCompile(`src=["'][^"']*recaptcha/api\.js`),
 		regexp.MustCompile(`class=["'][^"']*g-recaptcha`),
 	}},
-	{CaptchaTypeOther, []*regexp.Regexp{
-		regexp.MustCompile(`data-sitekey=["'][^"']+`),
-	}},
 	{CaptchaTypeHCaptcha, []*regexp.Regexp{
 		regexp.MustCompile(`src=["'][^"']*js\.hcaptcha\.com`),
 		regexp.MustCompile(`class=["'][^"']*h-captcha`),
@@ -306,6 +303,11 @@ var htmlIntegrationPatterns = []captchaPatternEntry{
 		regexp.MustCompile(`name=["'][^"']*captcha_code`),
 		regexp.MustCompile(`name=["'][^"']*captcha_input`),
 		regexp.MustCompile(`id=["'][^"']*captcha_image`),
+	}},
+	// Generic data-sitekey fallback: last so vendor-specific entries (hCaptcha,
+	// Turnstile, ...) that also carry data-sitekey are matched first.
+	{CaptchaTypeOther, []*regexp.Regexp{
+		regexp.MustCompile(`data-sitekey=["'][^"']+`),
 	}},
 }
 
