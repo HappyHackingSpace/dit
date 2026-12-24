@@ -1,6 +1,8 @@
 # dît
 ![Banner](banner.png)
 
+English · [Kurmancî](README.kmr.md)
+
 
 **dît** (means *found* in Kurdish) tells you the type of an HTML page, form, and fields using machine learning.
 
